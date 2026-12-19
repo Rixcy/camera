@@ -4,9 +4,9 @@ import CameraCore
 
 /// Takes the README screenshots when a debug build runs with
 /// `CAMERA_SCREENSHOTS=<directory>` (`make screenshots`), then quits. The
-/// window shows a drawn orc (`ScreenshotScene`) on made-up cameras, so the
-/// camera stays off and nothing from the real feed or photo library ends up
-/// in the pictures.
+/// window shows a rendered 3D studio scene (`ScreenshotScene`) on made-up
+/// cameras, so the camera stays off and nothing from the real feed or photo
+/// library ends up in the pictures.
 @MainActor
 enum Screenshots {
     static let directory = ProcessInfo.processInfo.environment["CAMERA_SCREENSHOTS"]
@@ -26,8 +26,8 @@ enum Screenshots {
             do {
                 try await Task.sleep(for: .seconds(1))
                 try capture(directory.appendingPathComponent("camera.png"))
-                // The display camera sees the same orc from further back, and
-                // switching to it shows its name in a banner.
+                // The display camera sees the same studio scene from further
+                // back, and switching to it shows its name in a banner.
                 camera.stage(feed: ScreenshotScene.wide(), cameras: cameras, current: cameras[1], lastPhoto: photo)
                 try await Task.sleep(for: .seconds(0.5))
                 try capture(directory.appendingPathComponent("switching.png"))
